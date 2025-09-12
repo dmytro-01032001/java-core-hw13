@@ -7,9 +7,7 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpRequest.BodyPublisher;
 import java.net.http.HttpRequest.BodyPublishers;
 import java.net.http.HttpResponse;
-import java.net.http.HttpClient.Builder;
 import java.net.http.HttpResponse.BodyHandlers;
-import java.util.ArrayList;
 import java.util.List;
 
 import java.lang.reflect.Type;
@@ -56,16 +54,15 @@ public class Task1 {
                 "    \"bs\": \"empowering seamless digital transformations\"\n" + //
                 "  }\n" + //
                 "}";
-    
+    static HttpClient client = HttpClient.newHttpClient();
+
     static HttpResponse<String> request(String url, String method, BodyPublisher body) throws Exception {
-        HttpClient client = HttpClient.newHttpClient();
-        
         HttpRequest.Builder builder = HttpRequest.newBuilder()
             .uri(URI.create(url))
             .header("Content-Type", "application/json");
-        if(method == "GET"){
+        if(method.equals("GET")){
             builder.GET();
-        } else if(method == "DELETE"){
+        } else if(method.equals("DELETE")){
             builder.DELETE();
         } else {
             builder.method(method, body);
@@ -101,8 +98,7 @@ public class Task1 {
             JsonObject user = gson.fromJson(response.body(), JsonObject.class);
             System.out.println("new user id: " + user.get("id"));
         } catch (Exception e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
+            System.out.println(e.getMessage());
         }        
 
     }
@@ -116,8 +112,7 @@ public class Task1 {
             System.out.println(response.statusCode());
             System.out.println(response.body());
         } catch (Exception e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
+            System.out.println(e.getMessage());
         }
 
     }
@@ -128,8 +123,7 @@ public class Task1 {
             HttpResponse<String> response = Task1.request(userIdUrl, "DELETE", null);
             System.out.println("DELETE got response code " + response.statusCode());
         } catch (Exception e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
+            System.out.println(e.getMessage());
         }
     }
 
@@ -141,13 +135,11 @@ public class Task1 {
             System.out.println("Got user with id=" + user.get("id"));
             System.out.println(" and name: " + user.get("name"));
         } catch (IOException e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
+            System.out.println(e.getMessage());
         } catch (InterruptedException e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
+            System.out.println(e.getMessage());
         } catch (Exception e){
-            e.printStackTrace();
+            System.out.println(e.getMessage());
         }
     }
 
@@ -163,8 +155,7 @@ public class Task1 {
             // System.out.println(usersList.get(0).id);
             System.out.println("Got user with username=" + usersList.get(0).username);
         } catch (Exception e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
+            System.out.println(e.getMessage());
         }
     }
 
@@ -183,8 +174,7 @@ public class Task1 {
             System.out.println("\nDeleting user with id=10");
             Task1.delete(10);
         } catch (Exception e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
+            System.out.println(e.getMessage());
         }
         System.out.println("\nFetching user with id=9");
         Task1.getUser(9);

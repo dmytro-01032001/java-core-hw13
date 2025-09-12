@@ -29,8 +29,7 @@ public class Task3 {
                 System.out.println(((JsonObject)todo).get("title").getAsString());
             }
         } catch (Exception e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
+            System.out.println(e.getMessage());
         }
     }
 }

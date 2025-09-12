@@ -54,8 +54,7 @@ public class Task2 {
                 System.err.println("Error: " + e.getMessage());
             }
         } catch (Exception e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
+            System.out.println(e.getMessage());
         }
 
 
